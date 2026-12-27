@@ -1,550 +1,306 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صفحة ذكريات ورسالة خاصة</title>
-    
-    <!-- خط أميري وتاجوال من Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome للأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'amiri': ['"Amiri"', 'serif'],
-                        'tajawal': ['"Tajawal"', 'sans-serif'],
-                    },
-                    colors: {
-                        burgundy: {
-                            950: '#1c060c',
-                            900: '#2d0a14',
-                            800: '#4a101f',
-                            700: '#6b182e',
-                        },
-                        gold: {
-                            300: '#f3d98d',
-                            400: '#e6c25b',
-                            500: '#d4af37',
-                            600: '#b59024',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة ذكريات ورسالة خاصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-dark: #1c0509;
+      --bg-card: #2c0a12;
+      --gold: #d4af37;
+      --gold-light: #f0d77b;
+      --cream: #f8f1e5;
+      --text-muted: #d6b8be;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top, #3b0b16 0%, var(--bg-dark) 70%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(44, 10, 18, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .lock-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 28px;
+    }
+    .top-note { color: var(--gold-light); font-size: 15px; margin-bottom: 6px; }
+    .sub-note { color: var(--text-muted); font-size: 14px; margin-bottom: 10px; }
+    .lock-title { font-family: 'Amiri', serif; font-size: 36px; color: var(--gold); margin-bottom: 8px; }
+    .lock-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+    .pass-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: #190408;
+      color: var(--cream);
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .unlock-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #24060c;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .error-msg { color: #ff8a9b; font-size: 14px; margin-top: 12px; min-height: 20px; }
+    .hint { color: var(--text-muted); font-size: 13px; margin-top: 12px; }
 
-    <style>
-        body {
-            background: radial-gradient(circle at top, #4a101f 0%, #2d0a14 45%, #1c060c 100%);
-            color: #fdf6e9;
-            font-family: 'Tajawal', sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+    .app { display: none; max-width: 680px; margin: 0 auto; padding: 20px 16px 70px; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      background: rgba(44, 10, 18, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 10px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-bottom: 24px;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* تأثير بطاقات الصور (Polaroid) */
-        .polaroid-card {
-            background-color: #fdf6e9;
-            color: #2d0a14;
-            padding: 12px 12px 24px 12px;
-            border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-        }
+    .panel {
+      background: rgba(44, 10, 18, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+    }
+    .panel-title {
+      font-family: 'Amiri', serif;
+      font-size: 30px;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .panel-sub { color: var(--text-muted); text-align: center; font-size: 14px; margin-bottom: 20px; }
+    .letter-text { font-family: 'Amiri', serif; font-size: 24px; line-height: 1.9; color: var(--cream); text-align: center; }
 
-        .polaroid-card:hover {
-            transform: rotate(0deg) scale(1.04) !important;
-            box-shadow: 0 20px 45px rgba(212, 175, 55, 0.25);
-            z-index: 10;
-        }
+    .polaroid {
+      background: var(--cream);
+      color: #24060c;
+      border-radius: 14px;
+      padding: 12px 12px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-1deg); }
+    .polaroid:nth-child(even) { transform: rotate(1deg); }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #2c0a12;
+    }
+    .caption {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 700;
+    }
 
-        /* تأثير دوران أسطوانة الأغنية */
-        @keyframes spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .vinyl-spinning {
-            animation: spin-slow 8s linear infinite;
-        }
+    .music-box { text-align: center; }
+    .song-title { font-family: 'Amiri', serif; font-size: 28px; color: var(--gold-light); margin-bottom: 14px; }
+    audio { width: 100%; border-radius: 12px; }
+    .note-small { color: var(--text-muted); font-size: 13px; margin-top: 12px; }
 
-        /* القلوب المتطايرة في الخلفية */
-        .floating-heart {
-            position: fixed;
-            bottom: -20px;
-            color: #e11d48;
-            pointer-events: none;
-            z-index: 60;
-            animation: floatUp linear forwards;
-        }
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(0.8) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-105vh) scale(1.4) rotate(25deg);
-                opacity: 0;
-            }
-        }
-
-        /* شريط تمرير مخصص */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1c060c;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #b59024;
-            border-radius: 4px;
-        }
-
-        /* سلايدر الصوت */
-        input[type="range"] {
-            accent-color: #d4af37;
-        }
-    </style>
+    .heart {
+      position: fixed;
+      bottom: -24px;
+      color: rgba(212, 175, 55, 0.65);
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      z-index: 5;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-gold-500 selection:text-burgundy-950">
-
-    <!-- ========================================== -->
-    <!-- 1. شاشة القفل بكلمة المرور (Lock Screen)   -->
-    <!-- ========================================== -->
-    <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[radial-gradient(circle_at_center,#4a101f_0%,#1c060c_100%)] transition-opacity duration-700">
-        <div class="w-full max-w-md bg-burgundy-950/80 backdrop-blur-md border border-gold-500/40 rounded-3xl p-8 text-center shadow-2xl">
-            <!-- أيقونة الظرف -->
-            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-burgundy-700 to-burgundy-900 border-2 border-gold-400 flex items-center justify-center shadow-lg">
-                <i class="fa-solid fa-envelope-open-text text-3xl text-gold-400"></i>
-            </div>
-
-            <p class="text-gold-400 text-sm font-bold mb-1">صممت لك موقع مخصوص يا مريومتي</p>
-            <p class="text-gold-300 text-xs tracking-widest uppercase mb-2">حاجة صغيرة مخصوص عشانك</p>
-            <h1 class="font-amiri text-4xl font-bold text-gold-400 mb-3">ليك لوحدك وبس</h1>
-            <p class="text-amber-100/80 text-sm mb-6">اكتب الباسوورد عشان تفتح عالمنا الصغير</p>
-
-            <form id="unlockForm" class="space-y-4">
-                <div class="relative">
-                    <input
-                        id="passwordInput"
-                        type="password"
-                        placeholder="الباسوورد..."
-                        autocomplete="off"
-                        class="w-full px-5 py-3.5 text-center rounded-full bg-burgundy-900/80 border border-gold-500/50 text-gold-300 placeholder-gold-300/40 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/30 transition"
-                    >
-                </div>
-
-                <!-- رسالة الخطأ -->
-                <p id="errorMsg" class="text-rose-400 text-xs h-4 opacity-0 transition-opacity duration-300">
-                    الباسوورد غلط، جرب تاني يا حبيبي ❤️
-                </p>
-
-                <button
-                    type="submit"
-                    class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 text-burgundy-950 font-bold tracking-wide shadow-lg hover:brightness-110 active:scale-95 transition flex items-center justify-center gap-2"
-                >
-                    <i class="fa-solid fa-lock-open"></i>
-                    <span>افتح الرسالة</span>
-                </button>
-            </form>
-
-            <!-- تلميح لطيف لكلمة المرور -->
-            <p class="mt-6 text-xs text-gold-300/60">
-                تلميح: تاريخ مميز بينا (5 أرقام)
-            </p>
-        </div>
+<body>
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+      <p class="top-note">صممت لك موقع مخصوص يا مريومتي</p>
+      <p class="sub-note">حاجة صغيرة مخصوص عشانك</p>
+      <h1 class="lock-title">ليكِ لوحدك وبس</h1>
+      <p class="lock-desc">اكتب الباسوورد عشان تفتح عالمنا الصغير</p>
+      <input type="password" class="pass-input" id="passInput" placeholder="الباسوورد..." />
+      <button class="unlock-btn" id="unlockBtn"><i class="fa-solid fa-lock-open"></i> افتح الرسالة</button>
+      <p class="error-msg" id="errorMsg"></p>
+      <p class="hint">تلميح: تاريخ مميز بينا (5 أرقام)</p>
     </div>
+  </div>
 
-    <!-- ========================================== -->
-    <!-- المحتوى الرئيسي للصفحة (يظهر بعد الفتح)   -->
-    <!-- ========================================== -->
-    <div id="mainContent" class="hidden opacity-0 transition-opacity duration-1000 pb-20">
+  <div class="app" id="app">
+    <nav class="nav">
+      <button class="nav-btn active" data-target="letter"><i class="fa-solid fa-envelope"></i> الرسالة</button>
+      <button class="nav-btn" data-target="photos"><i class="fa-solid fa-images"></i> صورنا</button>
+      <button class="nav-btn" data-target="music"><i class="fa-solid fa-music"></i> أغنيتنا</button>
+      <button class="nav-btn" data-target="secret"><i class="fa-solid fa-heart"></i> رسالة سرية</button>
+    </nav>
 
-        <!-- 2. شريط التنقل العلوي الثابت -->
-        <nav class="sticky top-0 z-40 bg-burgundy-950/85 backdrop-blur-md border-b border-gold-500/20 px-4 py-3">
-            <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm">
-                <a href="#letter" class="text-gold-300 hover:text-gold-400 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>الرسالة</span>
-                </a>
-                <a href="#photos" class="text-gold-300 hover:text-gold-400 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-images"></i>
-                    <span>صورنا</span>
-                </a>
-                <a href="#music" class="text-gold-300 hover:text-gold-400 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-music"></i>
-                    <span>أغنيتنا</span>
-                </a>
-                <button onclick="openSecretModal()" class="px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/50 text-gold-300 hover:bg-gold-500/25 transition flex items-center gap-1.5">
-                    <span>رسالة سرية</span>
-                    <i class="fa-solid fa-heart text-rose-400"></i>
-                </button>
-            </div>
-        </nav>
+    <section class="section active" id="letter">
+      <div class="panel">
+        <h2 class="panel-title">جواب ليكي</h2>
+        <p class="letter-text">
+          مش عارف أبدأ منين بس كل اللي في بالي دلوقتي إنك تستاهلي تفرحي أكتر من أي حد المفاجأة دي حاجة صغيرة قدام وجودك في حياتي بس حبيت أقولك بيها شكراً إنك دايماً بتخلي الأيام أهون وبحبك أكتر مما بعرف أعبر
+        </p>
+      </div>
+    </section>
 
-        <!-- ترحيب علوي -->
-        <header class="text-center px-6 pt-16 pb-12 max-w-2xl mx-auto">
-            <span class="inline-block text-gold-400/80 text-xs tracking-widest border border-gold-500/40 rounded-full px-4 py-1 mb-4">
-                لأغلى شخص في حياتي
-            </span>
-            <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-gold-400 leading-relaxed mb-4">
-                عملتلك عالم صغير.. لينا لوحدنا
-            </h2>
-            <p class="text-amber-100/80 text-sm sm:text-base leading-relaxed mb-8">
-                جمّعتلك هنا كلام طالع من القلب، ولحظاتنا اللي عمري ما هنساها، والأغنية اللي دايماً بتفكرني بيك.
-            </p>
-            <a href="#letter" class="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-gold-400 text-gold-300 hover:bg-gold-500 hover:text-burgundy-950 transition font-semibold text-sm">
-                <span>يلا نبدأ</span>
-                <i class="fa-solid fa-arrow-down animate-bounce"></i>
-            </a>
-        </header>
+    <section class="section" id="photos">
+      <h2 class="panel-title">ذكرياتنا بالصور</h2>
+      <p class="panel-sub">أربع لحظات ممكن أفضل أبص عليهم بالساعات</p>
 
-        <main class="max-w-3xl mx-auto px-5 space-y-20">
+      <div class="polaroid">
+        <img src="1.jpg" alt="الصورة الأولى" />
+        <p class="caption">ملامحك الهادية اللي بتريح قلبي</p>
+      </div>
 
-            <!-- ========================================== -->
-            <!-- 3. قسم الرسالة الرئيسية (Letter)           -->
-            <!-- ========================================== -->
-            <section id="letter" class="scroll-mt-24">
-                <div class="relative bg-[#fdf6e9] text-burgundy-950 rounded-2xl p-7 sm:p-12 shadow-2xl border-4 border-double border-gold-500">
-                    <!-- ختم شمعي زخرفي -->
-                    <div class="w-12 h-12 rounded-full bg-burgundy-800 border-2 border-gold-400 flex items-center justify-center shadow-lg absolute -top-6 left-1/2 -translate-x-1/2">
-                        <i class="fa-solid fa-heart text-gold-400 text-lg"></i>
-                    </div>
+      <div class="polaroid">
+        <img src="2.jpg" alt="الصورة الثانية" />
+        <p class="caption">رقتك اللي خطفت قلبي</p>
+      </div>
 
-                    <div class="text-center mb-6 pt-2">
-                        <p class="text-xs tracking-widest text-gold-600 font-bold mb-1">كلام من القلب</p>
-                        <h3 class="font-amiri text-3xl font-bold text-burgundy-900">لأحلى حاجة في دنيتي</h3>
-                        <div class="w-24 h-0.5 bg-gold-500/60 mx-auto mt-3"></div>
-                    </div>
+      <div class="polaroid">
+        <img src="3.jpg" alt="الصورة الثالثة" />
+        <p class="caption">حروفنا.. حكاية عمرها ما بتخلص</p>
+      </div>
 
-                    <div class="font-amiri text-xl sm:text-2xl leading-loose text-burgundy-900/95 space-y-4 text-center">
-                        <p>
-                            مش عارف أبدأ منين بس كل اللي في بالي دلوقتي إنك تستاهلي تفرحي أكتر من أي حد المفاجأة دي حاجة صغيرة قدام وجودك في حياتي بس حبيت أقولك بيها شكراً إنك دايماً بتخلي الأيام أهون وبحبك أكتر مما بعرف أعبر
-                        </p>
-                        <p class="text-gold-600 font-bold pt-2">
-                            — بكل الحب، دايماً وللأبد ❤️
-                        </p>
-                    </div>
-                </div>
-            </section>
+      <div class="polaroid">
+        <img src="4.jpg" alt="الصورة الرابعة" />
+        <p class="caption">إيدك في إيدي على طول</p>
+      </div>
+    </section>
 
-            <!-- ========================================== -->
-            <!-- 4. معرض الصور (4 بطاقات Polaroid)          -->
-            <!-- ========================================== -->
-            <section id="photos" class="scroll-mt-24 text-center">
-                <p class="text-gold-400/80 text-xs tracking-widest mb-1">هدايا حلوة عشانك</p>
-                <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-gold-400 mb-3">ذكرياتنا بالصور</h3>
-                <p class="text-amber-100/70 text-sm mb-8">
-                    أربع لحظات ممكن أفضل أبص عليهم بالساعات.. (دوس على أي صورة عشان تغيّرها من جهازك وتجرّب)
-                </p>
+    <section class="section" id="music">
+      <div class="panel music-box">
+        <h2 class="panel-title">أفضل أغنية</h2>
+        <p class="song-title">الأغنية اللي بتفكرني بيكي</p>
+        <audio controls preload="metadata" src="song.mp3"></audio>
+        <p class="note-small">تأكد إن ملف الأغنية مرفوع بنفس الاسم song.mp3 جنب index.html</p>
+      </div>
+    </section>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
-                    <!-- الصورة 1 -->
-                    <div class="polaroid-card -rotate-2 relative group cursor-pointer" onclick="triggerPhotoUpload(0)">
-                        <div class="overflow-hidden rounded bg-burgundy-900/10 aspect-[4/5]">
-                            <img id="photo-0" src="https://placehold.co/500x625/4a101f/f3d98d?text=صورة+الذكرى+1" alt="ذكرى 1" class="w-full h-full object-cover">
-                        </div>
-                        <p class="font-amiri text-lg font-bold mt-3">ملامحك الهادية اللي بتريح قلبي</p>
-                        <span class="absolute top-4 right-4 bg-burgundy-950/80 text-gold-300 text-xs px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
-                            <i class="fa-solid fa-camera ml-1"></i> تغيير
-                        </span>
-                    </div>
+    <section class="section" id="secret">
+      <div class="panel">
+        <h2 class="panel-title">رسالة سرية</h2>
+        <p class="letter-text">
+          السر اللي مش بقوله لكل الناس: إني كل ما بكون محتاج أرتاح، برجع أفتكر ضحكتك وصورتك وألاقي نفسي ببتسم من غير ما أحس. خليكي دايماً بخير.. عشان فرحتك بتفرّحني.
+        </p>
+      </div>
+    </section>
+  </div>
 
-                    <!-- الصورة 2 -->
-                    <div class="polaroid-card rotate-2 relative group cursor-pointer" onclick="triggerPhotoUpload(1)">
-                        <div class="overflow-hidden rounded bg-burgundy-900/10 aspect-[4/5]">
-                            <img id="photo-1" src="https://placehold.co/500x625/2d0a14/f3d98d?text=صورة+الذكرى+2" alt="ذكرى 2" class="w-full h-full object-cover">
-                        </div>
-                        <p class="font-amiri text-lg font-bold mt-3">رقتك اللي خطفت قلبي</p>
-                        <span class="absolute top-4 right-4 bg-burgundy-950/80 text-gold-300 text-xs px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
-                            <i class="fa-solid fa-camera ml-1"></i> تغيير
-                        </span>
-                    </div>
+  <script>
+    const SITE_PASSWORD = "19425";
+    const lockScreen = document.getElementById("lockScreen");
+    const app = document.getElementById("app");
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
 
-                    <!-- الصورة 3 -->
-                    <div class="polaroid-card rotate-1 relative group cursor-pointer" onclick="triggerPhotoUpload(2)">
-                        <div class="overflow-hidden rounded bg-burgundy-900/10 aspect-[4/5]">
-                            <img id="photo-2" src="https://placehold.co/500x625/6b182e/f3d98d?text=صورة+الذكرى+3" alt="ذكرى 3" class="w-full h-full object-cover">
-                        </div>
-                        <p class="font-amiri text-lg font-bold mt-3">حروفنا.. حكاية عمرها ما بتخلص</p>
-                        <span class="absolute top-4 right-4 bg-burgundy-950/80 text-gold-300 text-xs px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
-                            <i class="fa-solid fa-camera ml-1"></i> تغيير
-                        </span>
-                    </div>
+    function unlock() {
+      if (passInput.value.trim() === SITE_PASSWORD) {
+        lockScreen.style.display = "none";
+        app.style.display = "block";
+        startHearts();
+      } else {
+        errorMsg.textContent = "الباسوورد غلط، جرب تاني يا بطل.";
+      }
+    }
 
-                    <!-- الصورة 4 -->
-                    <div class="polaroid-card -rotate-1 relative group cursor-pointer" onclick="triggerPhotoUpload(3)">
-                        <div class="overflow-hidden rounded bg-burgundy-900/10 aspect-[4/5]">
-                            <img id="photo-3" src="https://placehold.co/500x625/1c060c/f3d98d?text=صورة+الذكرى+4" alt="ذكرى 4" class="w-full h-full object-cover">
-                        </div>
-                        <p class="font-amiri text-lg font-bold mt-3">إيدك في إيدي على طول</p>
-                        <span class="absolute top-4 right-4 bg-burgundy-950/80 text-gold-300 text-xs px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
-                            <i class="fa-solid fa-camera ml-1"></i> تغيير
-                        </span>
-                    </div>
-                </div>
+    unlockBtn.addEventListener("click", unlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
 
-                <!-- حقل مخفي لاختيار الصور -->
-                <input id="photoFileInput" type="file" accept="image/*" class="hidden">
-            </section>
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".section");
+    navBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navBtns.forEach((b) => b.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target).classList.add("active");
+      });
+    });
 
-            <!-- ========================================== -->
-            <!-- 5. مشغل الموسيقى (Vinyl Music Player)      -->
-            <!-- ========================================== -->
-            <section id="music" class="scroll-mt-24 text-center">
-                <p class="text-gold-400/80 text-xs tracking-widest mb-1">أحلى أغنية</p>
-                <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-gold-400 mb-6">الأغنية اللي بتفكرني بيك</h3>
-
-                <div class="max-w-md mx-auto bg-burgundy-950/70 border border-gold-500/40 rounded-3xl p-7 shadow-2xl">
-                    <!-- الأسطوانة -->
-                    <div id="vinylDisc" class="w-36 h-36 mx-auto mb-5 rounded-full bg-[radial-gradient(circle,#111_0%,#2d0a14_40%,#111_42%,#000_100%)] border-4 border-gold-500/40 flex items-center justify-center shadow-inner">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center shadow">
-                            <i class="fa-solid fa-heart text-burgundy-950 text-lg"></i>
-                        </div>
-                    </div>
-
-                    <h4 id="trackTitle" class="font-amiri text-2xl font-bold text-gold-300 mb-1">أغنيتنا اللي بنحبها</h4>
-                    <p class="text-xs text-amber-100/60 mb-5">اختار ملف MP3 من جهازك أو حط رابط الأغنية في الكود</p>
-
-                    <!-- عنصر الصوت المخفي -->
-                    <audio id="audioPlayer" preload="metadata"></audio>
-
-                    <!-- شريط التقدم والوقت -->
-                    <div class="space-y-2 mb-5">
-                        <input id="progressBar" type="range" value="0" min="0" max="100" class="w-full h-1.5 rounded-lg cursor-pointer">
-                        <div class="flex justify-between text-xs text-gold-300/70 font-mono">
-                            <span id="currentTime">0:00</span>
-                            <span id="durationTime">0:00</span>
-                        </div>
-                    </div>
-
-                    <!-- أزرار التحكم -->
-                    <div class="flex items-center justify-center gap-4">
-                        <button id="playPauseBtn" onclick="toggleAudio()" class="w-14 h-14 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-burgundy-950 text-xl flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition">
-                            <i id="playPauseIcon" class="fa-solid fa-play"></i>
-                        </button>
-                    </div>
-
-                    <!-- زر رفع ملف صوتي للمعاينة -->
-                    <div class="mt-6 pt-5 border-t border-gold-500/20">
-                        <label class="inline-flex items-center gap-2 text-xs text-gold-300/80 hover:text-gold-300 cursor-pointer transition">
-                            <i class="fa-solid fa-upload"></i>
-                            <span>اختار أغنية (MP3) من جهازك</span>
-                            <input id="audioFileInput" type="file" accept="audio/*" class="hidden">
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 6. زر الرسالة السرية (Secret Message)      -->
-            <!-- ========================================== -->
-            <section class="text-center pt-6 pb-8">
-                <button
-                    onclick="openSecretModal()"
-                    class="px-10 py-4 rounded-full bg-gradient-to-r from-burgundy-700 via-burgundy-800 to-burgundy-700 border-2 border-gold-400 text-gold-300 font-bold text-lg shadow-xl hover:shadow-gold-500/20 hover:scale-105 active:scale-95 transition flex items-center justify-center gap-3 mx-auto"
-                >
-                    <i class="fa-solid fa-gift text-gold-400"></i>
-                    <span>افتح الرسالة السرية</span>
-                </button>
-                <p class="text-xs text-gold-300/50 mt-6">اتعمل بحب ❤️ مخصوص عشانك</p>
-            </section>
-
-        </main>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- النافذة المنبثقة للرسالة السرية (Modal)    -->
-    <!-- ========================================== -->
-    <div id="secretModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-black/75 backdrop-blur-sm">
-        <div class="relative w-full max-w-md bg-[#fdf6e9] text-burgundy-950 rounded-3xl p-8 text-center border-4 border-double border-gold-500 shadow-2xl transform transition-all scale-95 opacity-0" id="secretModalCard">
-            <button onclick="closeSecretModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-burgundy-900/10 hover:bg-burgundy-900/20 text-burgundy-900 flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <i class="fa-solid fa-heart text-4xl text-rose-600 mb-4 animate-pulse"></i>
-            <p class="text-xs tracking-widest text-gold-600 font-bold mb-2">الرسالة السرية</p>
-            <h4 class="font-amiri text-4xl font-bold text-burgundy-900 mb-4">بحبك أوي</h4>
-            <p class="font-amiri text-xl leading-relaxed text-burgundy-900/90 mb-6">
-                إنت بيتي الصغير، وضحكتي المفضلة، وأحلى صدفة حصلتلي في عمري كله.
-            </p>
-            <button onclick="closeSecretModal()" class="px-8 py-2.5 rounded-full bg-burgundy-900 text-gold-300 font-semibold text-sm hover:bg-burgundy-800 transition">
-                ارجع للهدايا
-            </button>
-        </div>
-    </div>
-
-    <script>
-        // ==========================================
-        // إعدادات كلمة المرور
-        // ==========================================
-        const SITE_PASSWORD = "19425";
-
-        // فتح القفل
-        document.getElementById('unlockForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const inputVal = document.getElementById('passwordInput').value.trim().toLowerCase();
-            const errorMsg = document.getElementById('errorMsg');
-
-            if (inputVal === SITE_PASSWORD.toLowerCase()) {
-                const lockScreen = document.getElementById('lockScreen');
-                const mainContent = document.getElementById('mainContent');
-
-                lockScreen.classList.add('opacity-0');
-                setTimeout(() => {
-                    lockScreen.classList.add('hidden');
-                    mainContent.classList.remove('hidden');
-                    setTimeout(() => {
-                        mainContent.classList.remove('opacity-0');
-                        launchHearts(15);
-                    }, 50);
-                }, 600);
-            } else {
-                errorMsg.classList.remove('opacity-0');
-                document.getElementById('passwordInput').classList.add('border-rose-500');
-                setTimeout(() => {
-                    document.getElementById('passwordInput').classList.remove('border-rose-500');
-                }, 1500);
-            }
-        });
-
-        // ==========================================
-        // تغيير الصور للمعاينة
-        // ==========================================
-        let activePhotoIndex = 0;
-        const photoFileInput = document.getElementById('photoFileInput');
-
-        function triggerPhotoUpload(index) {
-            activePhotoIndex = index;
-            photoFileInput.click();
-        }
-
-        photoFileInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    document.getElementById(`photo-${activePhotoIndex}`).src = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // ==========================================
-        // مشغل الصوت
-        // ==========================================
-        const audioPlayer = document.getElementById('audioPlayer');
-        const playPauseIcon = document.getElementById('playPauseIcon');
-        const vinylDisc = document.getElementById('vinylDisc');
-        const progressBar = document.getElementById('progressBar');
-        const currentTimeEl = document.getElementById('currentTime');
-        const durationTimeEl = document.getElementById('durationTime');
-        const audioFileInput = document.getElementById('audioFileInput');
-        const trackTitle = document.getElementById('trackTitle');
-
-        audioFileInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const url = URL.createObjectURL(file);
-                audioPlayer.src = url;
-                trackTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
-                audioPlayer.play();
-                playPauseIcon.className = "fa-solid fa-pause";
-                vinylDisc.classList.add('vinyl-spinning');
-            }
-        });
-
-        function toggleAudio() {
-            if (!audioPlayer.src) {
-                audioFileInput.click();
-                return;
-            }
-            if (audioPlayer.paused) {
-                audioPlayer.play();
-                playPauseIcon.className = "fa-solid fa-pause";
-                vinylDisc.classList.add('vinyl-spinning');
-            } else {
-                audioPlayer.pause();
-                playPauseIcon.className = "fa-solid fa-play";
-                vinylDisc.classList.remove('vinyl-spinning');
-            }
-        }
-
-        audioPlayer.addEventListener('timeupdate', () => {
-            if (audioPlayer.duration) {
-                progressBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-                currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
-                durationTimeEl.textContent = formatTime(audioPlayer.duration);
-            }
-        });
-
-        progressBar.addEventListener('input', () => {
-            if (audioPlayer.duration) {
-                audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
-            }
-        });
-
-        audioPlayer.addEventListener('ended', () => {
-            playPauseIcon.className = "fa-solid fa-play";
-            vinylDisc.classList.remove('vinyl-spinning');
-        });
-
-        function formatTime(sec) {
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60);
-            return `${m}:${s < 10 ? '0' : ''}${s}`;
-        }
-
-        // ==========================================
-        // نافذة الرسالة السرية والقلوب المتطايرة
-        // ==========================================
-        const secretModal = document.getElementById('secretModal');
-        const secretModalCard = document.getElementById('secretModalCard');
-
-        function openSecretModal() {
-            secretModal.classList.remove('hidden');
-            secretModal.classList.add('flex');
-            setTimeout(() => {
-                secretModalCard.classList.remove('scale-95', 'opacity-0');
-                secretModalCard.classList.add('scale-100', 'opacity-100');
-            }, 20);
-            launchHearts(25);
-        }
-
-        function closeSecretModal() {
-            secretModalCard.classList.remove('scale-100', 'opacity-100');
-            secretModalCard.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                secretModal.classList.add('hidden');
-                secretModal.classList.remove('flex');
-            }, 250);
-        }
-
-        secretModal.addEventListener('click', (e) => {
-            if (e.target === secretModal) closeSecretModal();
-        });
-
-        function launchHearts(count) {
-            for (let i = 0; i < count; i++) {
-                setTimeout(() => {
-                    const heart = document.createElement('i');
-                    heart.className = 'fa-solid fa-heart floating-heart';
-                    heart.style.left = Math.random() * 100 + 'vw';
-                    heart.style.fontSize = (Math.random() * 16 + 14) + 'px';
-                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
-                    document.body.appendChild(heart);
-                    setTimeout(() => heart.remove(), 5000);
-                }, i * 120);
-            }
-        }
-    </script>
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (14 + Math.random() * 14) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 9000);
+      }, 900);
+    }
+  </script>
 </body>
 </html>
